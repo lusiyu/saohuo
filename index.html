@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>骚货认证局 · 官方骚货认证</title>
+<style>
+/* ==================== 骚货认证局 · 样式 ==================== */
+:root{
+  --paper:#FBF3EA; --card:#FFFDF9; --ink:#231F1F; --ink2:#7A6A6E; --line:rgba(35,31,31,.12);
+  --red:#D7263D; --red-d:#A3172A; --pink:#EF5D8F; --pink-s:#FDE8EF; --gold:#B8862F;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#EADFD3;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;overscroll-behavior-y:none;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+input{outline:none}
+[hidden]{display:none!important}
+
+#app{
+  max-width:560px;min-height:100vh;min-height:100dvh;margin:0 auto;position:relative;
+  background:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow:0 0 40px rgba(60,20,30,.12);
+}
+.page{display:none;min-height:100vh;min-height:100dvh}
+.page.on{display:block}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:46px;padding:0 18px;border-radius:12px;font-weight:700;font-size:15px;white-space:nowrap;
+  transition:transform .08s,box-shadow .08s,background .15s;user-select:none;
+}
+.btn:active{transform:translateY(2px)}
+.btn.primary{background:var(--red);color:#fff;box-shadow:0 3px 0 var(--red-d)}
+.btn.primary:active{box-shadow:0 1px 0 var(--red-d)}
+.btn.ghost{background:rgba(255,255,255,.55);border:1.5px solid var(--line);color:var(--ink)}
+.btn.big{height:54px;font-size:17px;border-radius:14px}
+.btn.small{height:36px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn.wide{width:100%}
+.btn.grow{flex:1}
+.link{color:var(--ink2);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.link.danger{color:var(--red)}
+.icon-btn{width:40px;height:40px;border-radius:10px;font-size:22px;line-height:40px;text-align:center;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.icon-btn svg{width:23px;height:23px}
+.icon-btn svg.ib{width:28px;height:28px}
+.icon-btn{min-width:44px}
+.icon-btn:active{background:rgba(0,0,0,.06)}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:6px 8px;height:52px;
+  background:rgba(251,243,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.tb-title{flex:1;text-align:center;line-height:1.2;min-width:0}
+.tb-title b{display:block;font-family:var(--serif);font-weight:900;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-title small{display:block;font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 首页 ---------- */
+.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px calc(28px + var(--safe-b));text-align:center}
+.home-seal{margin-top:auto;width:168px;height:168px;color:var(--red);filter:url(#inkfx);opacity:.92;transform:rotate(-10deg);animation:sealIn .6s cubic-bezier(.3,1.6,.5,1) both;mix-blend-mode:multiply}
+.home-seal text{font-family:var(--serif)}
+@keyframes sealIn{from{transform:rotate(-10deg) scale(2.4);opacity:0}to{transform:rotate(-10deg) scale(1);opacity:1}}
+.home-title{font-family:var(--serif);font-weight:900;font-size:44px;letter-spacing:4px;margin:18px 0 2px;line-height:1.15}
+.home-en{font-size:10.5px;letter-spacing:2.5px;color:var(--ink2);margin:0}
+.home-tag{margin:14px 0 26px;font-size:15px;color:var(--ink);background:linear-gradient(transparent 58%,rgba(239,93,143,.28) 58%);padding:0 4px}
+.home-gender{display:flex;align-items:center;gap:10px;width:100%;max-width:320px;margin:0 0 14px}
+.home-gender.shake{animation:shake .4s}
+.hg{flex:1;height:48px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.6);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s}
+.gi{width:1.2em;height:1.2em;flex:none;display:block}
+.hg .gi{width:21px;height:21px}
+.hg.f .gi,.gcard.f .gi,.gseg [data-v=f] .gi{color:var(--pink)}
+.hg.m .gi,.gcard.m .gi,.gseg [data-v=m] .gi{color:#3B6FD4}
+.gseg button{display:flex;align-items:center;justify-content:center;gap:5px}
+.gseg .gi{width:16px;height:16px}
+.hg span,.gseg span{display:block;line-height:1}
+.ic{display:inline-block;line-height:1;font-style:normal}
+.hg.on{border-color:var(--red);background:var(--pink-s);color:var(--red)}
+.home-btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:320px}
+.home-hint{margin:14px 0 0;font-size:13px;color:var(--ink2);letter-spacing:1px}
+.home-foot{margin:auto 0 0;padding-top:28px;font-size:11.5px;color:var(--ink2)}
+
+/* ---------- 选词页 ---------- */
+.subbar{position:sticky;top:52px;z-index:19;background:rgba(251,243,234,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.meter{padding:2px 16px 8px}
+.meter-info{display:flex;align-items:baseline;justify-content:space-between;font-size:13px;color:var(--ink2)}
+.meter-info b{font-family:var(--serif);font-weight:900;font-size:16px;color:var(--red)}
+.meter-bar{height:6px;border-radius:3px;background:rgba(35,31,31,.08);overflow:hidden;margin-top:5px}
+.meter-bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#F7A1BF,var(--pink),var(--red));transition:width .35s}
+.meter.max .meter-bar i{animation:maxGlow 1s ease-in-out infinite alternate}
+@keyframes maxGlow{to{filter:brightness(1.25) saturate(1.3)}}
+.jump{display:flex;gap:6px;overflow-x:auto;padding:0 12px 9px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:none;height:34px;padding:0 12px;border-radius:17px;font-size:13px;color:var(--ink2);background:rgba(255,255,255,.6);border:1px solid var(--line);display:inline-flex;align-items:center;gap:4px;line-height:1}
+.jump button.on{color:var(--red-d);border-color:rgba(215,38,61,.45);background:var(--pink-s)}
+.jump button em{font-style:normal;font-size:11px;margin-left:3px;opacity:.8}
+
+.sections{padding:4px 0 calc(96px + var(--safe-b))}
+.sec{padding:16px 16px 6px;scroll-margin-top:150px}
+.sec-h{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+.sec-h::before,.sec-h::after{content:"";flex:1;height:0;border-top:1.5px solid rgba(35,31,31,.18)}
+.sec-h h2{margin:0;font-family:var(--serif);font-weight:900;font-size:17px;letter-spacing:1px;white-space:nowrap;display:flex;align-items:center;gap:6px;line-height:1.2}
+.sec-h h2 .ic{font-size:.95em}
+.sec-h .n{font-size:12px;color:var(--ink2);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px 8px}
+.chip{
+  position:relative;padding:8px 13px;border-radius:10px;background:var(--card);border:1px solid var(--line);
+  font-size:15px;line-height:1.25;color:var(--ink);transition:background .15s,transform .1s;
+}
+.chip:active{transform:scale(.96)}
+.chip svg.ring{position:absolute;left:-7px;top:-6px;width:calc(100% + 14px);height:calc(100% + 12px);pointer-events:none;overflow:visible}
+.chip svg.ring path{fill:none;stroke:var(--pink);stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset .35s ease-out}
+.chip.on{background:var(--pink-s);border-color:transparent}
+.chip.on svg.ring path{stroke-dashoffset:0}
+.chip.add{border-style:dashed;color:var(--ink2);background:transparent}
+.chip .del{position:relative;display:inline-block;margin-left:6px;width:16px;height:16px;line-height:15px;border-radius:50%;background:rgba(35,31,31,.1);font-size:12px;text-align:center;color:var(--ink2)}
+
+.actionbar{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:25;width:100%;max-width:560px;
+  display:flex;gap:8px;padding:10px 12px calc(10px + var(--safe-b));
+  background:rgba(251,243,234,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
+}
+.actionbar .btn.ghost{padding:0 14px}
+
+/* ---------- 盖章页 ---------- */
+.page.dark{background:#1E1517;color:#fff}
+.topbar.dark{background:rgba(30,21,23,.92)}
+.topbar.dark .icon-btn{color:#fff}
+.topbar.dark small{color:rgba(255,255,255,.65)}
+.stamp-wrap{display:flex;justify-content:center;padding:10px 16px}
+.stamp-stage{position:relative;display:inline-block;line-height:0;max-width:100%;cursor:crosshair;border-radius:6px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.stamp-stage img{max-width:min(528px,calc(100vw - 32px));max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);width:auto;height:auto;display:block}
+.stamp-stage.shake{animation:shake .32s}
+@keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,4px)}40%{transform:translate(5px,-5px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(3px,3px)}}
+/* 盖章提示：小印章抬起 → 按下 → 落点荡开一圈红波纹 */
+.tap-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;line-height:1}
+.tap-hint[hidden]{display:none}
+.th-art{position:relative;width:86px;height:94px}
+.th-art::before{content:"";position:absolute;left:-14px;right:-14px;top:-6px;bottom:-10px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,.5) 55%,rgba(255,255,255,0))}
+.th-stamp{position:absolute;left:50%;bottom:9px;width:64px;height:71px;margin-left:-32px;transform-origin:50% 100%;animation:thPress 1.6s cubic-bezier(.5,0,.3,1) infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.th-ring{position:absolute;left:50%;bottom:0;width:80px;height:24px;margin-left:-40px;border:3px solid var(--red);border-radius:50%;opacity:0;animation:thRing 1.6s ease-out infinite}
+.th-txt{padding:6px 13px;border-radius:13px;background:rgba(30,21,23,.75);color:#fff;font-size:13px;font-weight:700;letter-spacing:2px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+@keyframes thPress{0%,100%{transform:translateY(-14px) rotate(-8deg)}40%{transform:translateY(-22px) rotate(-8deg)}55%{transform:translateY(0) rotate(0) scaleY(.88)}66%{transform:translateY(0) rotate(0) scaleY(1)}}
+@keyframes thRing{0%,53%{opacity:0;transform:scale(.45)}57%{opacity:.95;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){.th-stamp,.th-ring{animation:none}.th-stamp{transform:none}}
+.stamp-bottom{text-align:center;padding:4px 0 calc(16px + var(--safe-b))}
+.stamp-bottom .link{color:rgba(255,255,255,.65);display:inline-block;padding:10px 16px}
+.seal-drop{position:absolute;pointer-events:none;mix-blend-mode:multiply;transform:translate(-50%,-50%) rotate(-12deg) scale(2.6);opacity:0;animation:sealDrop .3s cubic-bezier(.55,0,.8,.2) forwards}
+@keyframes sealDrop{to{transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:.92}}
+.ink-dot{position:absolute;border-radius:50%;background:var(--red);pointer-events:none;animation:inkFly .55s ease-out forwards}
+@keyframes inkFly{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+
+/* ---------- 加载 ---------- */
+.loading{position:absolute;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(251,243,234,.75);color:var(--ink);font-size:14px;line-height:1.4}
+.page.dark .loading{background:rgba(30,21,23,.85);color:#fff}
+.loading.on{display:flex}
+.loading span{width:30px;height:30px;border-radius:50%;border:3px solid rgba(215,38,61,.25);border-top-color:var(--red);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- 结果页 ---------- */
+.result{padding:6px 0 calc(28px + var(--safe-b))}
+.score-card{margin:6px 16px 14px;padding:14px 16px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:center}
+.sc-label{font-size:12px;color:var(--ink2)}
+.sc-rank{font-family:var(--serif);font-weight:900;font-size:24px;color:var(--red);line-height:1.3;margin:2px 0 4px}
+.sc-sub{font-size:14px;color:var(--ink2);margin-bottom:6px}
+.sc-sub b{font-family:var(--serif);color:var(--ink)}
+.sc-row{display:flex;justify-content:center;gap:16px;font-size:13px;color:var(--ink2)}
+.sc-row b{color:var(--ink);font-size:15px}
+.sc-say{margin-top:8px;font-size:13px;color:var(--ink);font-family:var(--serif);line-height:1.6}
+.sc-say span{color:var(--ink2)}
+.sc-tend{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);text-align:left}
+.sc-tend:empty{display:none}
+.sc-tend h4{margin:0 0 6px;font-size:13px;color:var(--ink2);font-weight:700;text-align:center}
+.tend{display:grid;grid-template-columns:96px 1fr 76px;align-items:center;gap:8px;font-size:13px;padding:3px 0}
+.tend .tb{height:6px;border-radius:3px;background:rgba(35,31,31,.08);overflow:hidden}
+.tend .tb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#F7A1BF,var(--pink),var(--red))}
+.tend .tp{text-align:right;font-size:12px;color:var(--ink2)}
+.tend .tp b{color:var(--ink)}
+.sc-badges{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.ach-h{font-size:13px;color:var(--ink2);font-weight:700;margin-bottom:6px}
+.ach-h b{color:#A0731E;font-size:15px}
+.ach-got{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.ach-none{font-size:12px;color:var(--ink2)}
+.ach-more{margin-top:8px;font-size:12.5px;color:var(--ink2);text-align:left}
+.ach-more summary{cursor:pointer;text-align:center;color:var(--ink2);list-style:none;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.ach-more summary::-webkit-details-marker{display:none}
+.ach-more div{padding:4px 0;border-bottom:1px dashed var(--line)}
+.ach-got span{font-size:12px;padding:3px 9px;border-radius:999px;background:#FBF0D9;color:#8A5E12;border:1px solid rgba(184,134,47,.35)}
+.preview{position:relative;margin:0 16px;border-radius:12px;overflow:auto;max-height:72vh;max-height:72dvh;background:#E6DBD0;box-shadow:0 6px 24px rgba(60,20,30,.14);line-height:0;min-height:200px}
+.preview img{width:100%;display:block}
+.overflow-tip{margin:10px 16px 0;padding:8px 12px;border-radius:10px;background:#FFF4DB;font-size:13px;color:#7A5410}
+.opt-h{margin:20px 16px 8px;font-family:var(--serif);font-weight:900;font-size:15px;display:flex;align-items:baseline;gap:8px}
+.opt-h small{font-family:var(--sans);font-weight:400;font-size:12px;color:var(--ink2)}
+.style-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 16px}
+.sty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:60px;padding:9px 2px;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.55);font-size:12px;color:var(--ink)}
+.sty i{font-style:normal;font-size:22px;line-height:1.1}
+.sty.on{border-color:var(--red);background:var(--pink-s);color:var(--red-d);font-weight:700}
+.seg{display:flex;margin:0 16px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.55)}
+.seg button{flex:1;padding:8px 2px;font-size:14px;line-height:1.2;color:var(--ink);border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button small{display:block;font-size:10.5px;color:var(--ink2);margin-top:1px}
+.seg button.on{background:var(--pink-s);color:var(--red-d);font-weight:700}
+.seg button.on small{color:var(--red-d)}
+.seg button:disabled{opacity:.3;cursor:not-allowed}
+.seg.mini{margin:0}
+.seg.mini button{padding:11px 2px}
+.avatar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 16px 0}
+.avatar-row small{font-size:11.5px;color:var(--ink2)}
+.result-actions{margin:22px 16px 0}
+.ra-sub{display:flex;gap:8px;margin-top:10px}
+.ra-sub .btn{flex:1;padding:0 6px;font-size:14px}
+.tip{text-align:center;font-size:12px;color:var(--ink2);margin:12px 0 0}
+/* 保存按钮下面的引流：去情趣乐园玩更多游戏 */
+.more-links{margin:4px 16px 0;font-size:12.5px;color:var(--ink2)}
+.more-links p{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;margin:0 0 10px}
+.more-links a{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:30px;padding:3px 14px;border:1.5px solid rgba(215,38,61,.4);border-radius:999px;background:var(--card);font-size:13.5px;font-weight:700;line-height:1.35;text-align:center;color:var(--red);text-decoration:none}
+.more-links a::after{content:"›";margin-left:5px;font-size:15px;line-height:1}
+.more-links a:active{background:var(--pink-s)}
+
+/* ---------- 弹窗 ---------- */
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:none;align-items:flex-start;justify-content:center;padding:max(20px,8vh) 20px 20px;overflow-y:auto;background:rgba(30,15,20,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal.on{display:flex}
+.mcard{position:relative;width:100%;max-width:380px;background:var(--card);border-radius:20px;padding:24px 20px 20px;text-align:center;animation:pop .22s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.mcard h2{margin:0 0 6px;font-family:var(--serif);font-weight:900;font-size:21px}
+.mcard p{margin:0 0 18px;font-size:14px;color:var(--ink);line-height:1.7}
+.mcard .btn+.btn{margin-top:10px}
+.m-ic{font-size:40px;line-height:1;margin-bottom:8px}
+.m-sub{color:var(--ink2)!important;font-size:13px!important}
+.m-x{position:absolute;right:6px;top:12px;width:44px;height:44px;font-size:26px;color:var(--ink2)}
+.m-note{margin:10px 0 0!important;font-size:12px!important;color:var(--ink2)!important}
+.field{display:block;text-align:left;margin:0 0 14px}
+.field>span{display:block;font-size:13px;color:var(--ink2);margin-bottom:5px}
+.field input,.dr-item input{width:100%;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 14px;font-size:16px}
+.field input:focus,.dr-item input:focus{border-color:var(--pink)}
+.gender-pick{display:flex;gap:12px}
+.gcard{flex:1;border-radius:16px;border:2px solid var(--line);padding:18px 0 14px;background:#fff;transition:transform .1s}
+.gcard:active{transform:scale(.96)}
+.gcard .gi{width:46px;height:46px;margin:0 auto 2px}
+.gcard b{display:block;font-family:var(--serif);font-size:18px;margin-top:4px}
+
+/* ---------- 设置抽屉 ---------- */
+.drawer-mask{position:fixed;top:0;right:0;bottom:0;left:0;z-index:70;background:rgba(30,15,20,.45);display:none}
+.drawer-mask.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(86vw,380px);background:var(--card);transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.drawer.on{transform:none}
+/* 抽屉只在中间这一栏里滑出（电脑上和手机一样，不再贴着浏览器最右边） */
+.drawer-box{position:fixed;top:0;bottom:0;left:50%;z-index:71;width:100%;max-width:560px;transform:translateX(-50%);overflow:hidden;pointer-events:none}
+.drawer-box .drawer{position:absolute;pointer-events:auto}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px 18px;border-bottom:1px solid var(--line)}
+.dr-head b{font-family:var(--serif);font-size:18px}
+.dr-save{height:38px;padding:0 16px;border-radius:10px;background:var(--red);color:#fff;font-size:14px;font-weight:700;box-shadow:0 3px 0 var(--red-d)}
+.dr-save:active{transform:translateY(1px);box-shadow:0 1px 0 var(--red-d)}
+.dr-body{flex:1;overflow-y:auto;padding:8px 18px calc(24px + var(--safe-b));overscroll-behavior:contain}
+.dr-item{padding:12px 0;border-bottom:1px dashed var(--line)}
+.dr-item>span{display:block;font-size:13px;color:var(--ink2);margin-bottom:7px}
+.preset{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.preset button{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.preset button.on{border-color:var(--red);color:var(--red-d);background:var(--pink-s)}
+.dr-about{margin:18px 0 0;font-size:12px;color:var(--ink2);line-height:1.7;text-align:center}
+
+/* ---------- 吐司 ---------- */
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));z-index:90;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:14px;width:max-content;max-width:min(88vw,460px);padding:11px 18px;border-radius:14px;line-height:1.45;background:rgba(35,25,28,.92);color:#fff;font-size:14px;transition:opacity .2s,transform .2s;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 20px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:none}
+.toast.on .link{pointer-events:auto}
+.toast .link{color:#FFB3C8;font-weight:700;white-space:nowrap}
+
+/* ---------- 手机语言都不支持、退回英文时的一次性小提示（2026-11-18 各游戏统一语言规矩） ---------- */
+#langHint{position:fixed;left:50%;bottom:calc(12px + var(--safe-b));transform:translateX(-50%);z-index:85;   /* 贴底：首页主按钮在 84px 那个高度，别挡它 */
+  width:min(calc(100% - 28px),460px);display:flex;align-items:center;gap:8px;padding:9px 6px 9px 14px;
+  background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(35,31,31,.14);
+  font-family:var(--sans);font-size:13px;line-height:1.4}
+#langHint[hidden]{display:none}
+#langHint .lh-text{flex:1;min-width:0}
+#langHint .lh-switch{position:relative;flex:none;border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+#langHint .lh-switch select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}  /* 透明下拉盖在按钮上：一点就直接弹出语言列表，苹果手机也行 */
+#langHint .lh-close{flex:none;width:30px;height:30px;padding:0;border:0;background:none;color:var(--ink);opacity:.5;font-size:20px;line-height:1;cursor:pointer}
+.fx{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:80}
+
+@media (min-width:600px){
+  body{padding:0}
+  .home-title{font-size:50px}
+}
+
+/* ---------- 体检后补的细节 ---------- */
+.actionbar #btnClear{background:none;border:0;color:var(--ink2);font-weight:400;padding:0 8px}
+@media (max-width:360px){.actionbar .btn.ghost{padding:0 10px}.actionbar .btn.primary{padding:0 12px}}
+.sc-rank small{display:block;font-size:14px;color:var(--ink2);font-weight:700;letter-spacing:1px;margin-bottom:2px}
+.score-card.more{margin-top:20px}
+.score-card.more .sc-tend{margin-top:0;padding-top:0;border-top:0}
+.chip .del::after{content:"";position:absolute;top:-10px;right:-10px;bottom:-10px;left:-10px}
+.dr-item.row{display:flex;align-items:center;justify-content:space-between}
+.dr-item.row>span{margin:0}
+.dr-item.row .seg{width:128px}
+.field input.err{border-color:var(--red);animation:shake .4s}
+#rToLong{color:#7A5410;font-weight:700}
+@media (max-height:640px){.home-seal{width:128px;height:128px}.home-tag{margin:10px 0 18px}}
+
+/* ---------- 语言切换（首页右上角 + 设置里） ---------- */
+#pg-home{position:relative}
+.lang-pick{position:absolute;top:12px;right:14px;z-index:5;display:flex;align-items:center;gap:5px;height:34px;padding:0 12px 0 10px;border:1.5px solid var(--line);border-radius:17px;background:rgba(255,255,255,.72);color:var(--ink2);font-size:13px;cursor:pointer}
+.lang-pick svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.lang-pick select{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;font-weight:700;color:var(--ink);padding:0;outline:none;cursor:pointer}
+.lang-pick.in-dr{position:static;background:#fff}
+/* 回情趣乐园：首页左上角，和右上角的语言按钮对称、同一个样子。图标是「箭头 + 心电线穿过爱心」
+ * 这两枚按钮的 top 不加 env(safe-area-inset-top)：推特新的内置浏览器（苹果）把页面排在状态栏下面，却还报一个状态栏高度，
+ * 加了按钮就比印章低一截（董事长 2026-11-20 截图）。印章那块本来就没加，普通浏览器竖屏时它是 0。 */
+.park-pill{position:absolute;top:12px;left:14px;z-index:5;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px 0 9px;border:1.5px solid var(--line);border-radius:17px;background:rgba(255,255,255,.72);color:var(--ink2);font-size:13px;line-height:1;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.park-pill svg{display:block;flex:none;width:27px;height:16px}
+.park-pill span{display:block;line-height:1}
+.park-pill:active{background:var(--pink-s)}
+/* 小标题旁的提示文字很长时（日文/英文），标题本身不折行，提示自己换行 */
+.opt-h{white-space:nowrap}
+.opt-h small{white-space:normal;flex:1;min-width:0;line-height:1.35}
+/* 外语词条普遍更长：字号小一号，一行能多放一条 */
+html:not(.lang-zh) .chip{font-size:14px;padding:8px 11px}
+html.lang-en .chip,html.lang-es .chip{font-size:13px;padding:8px 9px}
+/* 韩文按空格换行（不在一个词中间断开）；外语首页标语字小一点、高亮跟着每行走 */
+html.lang-ko body{word-break:keep-all}
+html:not(.lang-zh) .home-tag{font-size:14px;text-align:center;max-width:92%;line-height:1.5em;background-size:100% 1.5em;background-repeat:repeat-y}
+html:not(.lang-zh) .home-hint{letter-spacing:0;text-align:center}
+/* 首页：目前已有多少位骚货通过认证（一天更新一次） */
+.home-count{margin:-16px 0 22px;font-size:13px;color:var(--ink2);text-align:center}
+.home-count b{color:var(--red);font-weight:800;font-family:var(--serif);font-size:15px;margin:0 2px}
+@media (max-height:640px){.home-count{margin:-10px 0 16px}}
+
+/* ---------- 高屏（细长安卓机、电脑竖长窗口）：内容最多 880px 高，整块垂直居中（2026-11-20）----------
+ * 只在窗口高过 880px 时生效，矮屏完全不变。米色纸底 #app、盖章页深色底仍然铺满整屏。
+ * 选词页 / 结果页本来就比 880 长、照常滚动，底部按钮栏贴屏幕底不动。 */
+@media (min-height:881px){
+  /* 首页：印章-标题-按钮-底部小字 这一块限高 880，上下空白平分 */
+  .home{min-height:880px}
+  #pg-home.on{display:flex;flex-direction:column;justify-content:center}
+  /* 左上「乐园」、右上语言按钮跟着内容块走，不贴在高屏最顶上 */
+  .park-pill,.lang-pick:not(.in-dr){top:calc((100vh - 880px) / 2 + 12px);top:calc((100dvh - 880px) / 2 + 12px)}
+  /* 盖章页：顶栏+图+跳过 这一块限高 880 并居中 */
+  #pg-stamp.on{display:flex;flex-direction:column;justify-content:center}
+  .stamp-stage img{max-height:710px}
+}
+
+/* ---------- 18+ 确认里的「同意条款」勾选（2026-11-21，和情趣乐园主页统一）：没勾时「进入」是暗的，点了这一行闪红框、晃一下 ---------- */
+.agree{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:9px;margin:-6px 0 14px;padding:9px 10px;border:1.5px solid transparent;border-radius:12px;text-align:left;font-size:13.5px;line-height:1.55;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.agree input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.agree i{flex:none;display:grid;place-items:center;width:19px;height:19px;margin-top:1px;border:1.5px solid rgba(35,31,31,.35);border-radius:6px;background:#fff;transition:background .15s,border-color .15s}
+.agree input:checked+i{background:var(--red);border-color:var(--red)}
+.agree input:checked+i::after{content:"";width:9px;height:5px;margin-top:-2px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg)}
+.agree input:focus-visible+i{outline:2px solid var(--red);outline-offset:2px}
+.agree span{text-wrap:pretty}
+.agree a{color:var(--red-d);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.agree.need{border-color:var(--red);background:var(--pink-s);animation:agreeShake .42s}
+@keyframes agreeShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.btn.off{opacity:.45}
+
+/* ---------- 反馈入口「提建议 · 报问题」（董事长 11-23，和各游戏统一，逻辑在 js/feedback.js）----------
+ * 首页最底下一行小字；结果页最下面一张淡色小卡（描边按钮，不用实心色）；点开是弹出卡片 */
+.home-fb{margin:4px 0 0}
+.fb-link{font-size:12px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;padding:6px 8px}
+.fb-card{display:flex;align-items:center;gap:12px;margin:0 16px 16px;padding:12px 12px 12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.5)}
+.fb-card p{flex:1;margin:0;font-size:13px;line-height:1.5;color:var(--ink2);text-align:left}
+.fb-card .btn{flex:none}
+.fb-m h2{margin:0 34px 16px}
+.fb-field{position:relative;margin:14px 0}
+.fb-m textarea{display:block;width:100%;height:132px;resize:none;padding:12px 12px 28px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;line-height:1.55;color:var(--ink);text-align:left;outline:none}
+.fb-m textarea:focus{border-color:var(--pink)}
+.fb-m textarea::placeholder{color:var(--ink2);opacity:.75}
+.fb-count{position:absolute;right:12px;bottom:8px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;pointer-events:none}
+.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#fbSend:disabled{opacity:.4;box-shadow:none;transform:none;cursor:default}
+
+/* ===== 更多性别 / 认证记录 / 存不了图（2026-11-24，玩家反馈 #56 #78 #87 #90 #92） ===== */
+/* 首页删掉了两行提示（选词·盖章·出图、18+ 那行），「提建议」那行沉到最底 */
+.home-fb{margin-top:auto;padding-top:16px}
+.home-more{display:flex;justify-content:center;width:100%;max-width:320px;margin:-4px 0 14px;min-height:34px}
+.gx-link{border:0;background:none;color:var(--ink2);font-size:13px;padding:6px 10px;display:inline-flex;align-items:center;gap:5px;letter-spacing:.5px;-webkit-tap-highlight-color:transparent}
+.gx-link i{display:inline-block;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.gx-link.in-modal{margin:14px auto 0}
+.gx-pick{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:13px;border:1.5px solid var(--red);background:var(--pink-s);color:var(--red);font-size:15px;font-weight:700;margin:-3px 0 0;max-width:100%}
+.gx-pick b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-pick small{flex:none;font-size:12px;color:var(--ink2);font-weight:500;margin-left:6px}
+.gx-pick .gi,.gseg [data-v=x] .gi{width:19px;height:19px;color:#9B59D0}
+.gseg [data-v=x] .gi{width:16px;height:16px}
+.gseg [data-v=x] span{max-width:5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mdMoreG{z-index:75}   /* 设置抽屉（70）里也会打开它 */
+.gx-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 4px}
+.gx-grid button{height:32px;padding:0 12px;border-radius:16px;border:1.3px solid var(--line);background:rgba(255,255,255,.6);font-size:13.5px;color:var(--ink);font-weight:600}
+.gx-grid button.on{border-color:var(--red);background:var(--pink-s);color:var(--red)}
+.gx-grid button.own{border-style:dashed;color:var(--ink2);font-weight:500}
+.gx-own{display:flex;gap:8px;margin-top:12px}
+.gx-own input{flex:1;min-width:0;height:40px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font-size:16px}
+.gx-own input:focus{border-color:var(--pink)}
+.gx-own input.err{border-color:var(--red);animation:shake .4s}
+.gx-own .btn{height:40px}
+.rec-btn{height:46px;font-size:15px;border-radius:14px}
+.rec-btn em{font-style:normal;color:var(--ink2);font-weight:500;margin-left:4px}
+.rec-list{text-align:left;margin:8px 0 4px;display:flex;flex-direction:column;gap:8px}
+.rec-row{position:relative;display:flex;align-items:center;gap:10px;padding:10px 34px 10px 12px;border:1.3px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rec-row.cur{border-color:rgba(215,38,61,.45);background:var(--pink-s)}
+.rec-rk{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-family:var(--serif);font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg)}
+.rec-rk.g2{font-size:13px}.rec-rk.g3{font-size:11px;letter-spacing:-.5px}
+.rec-tx{flex:1;min-width:0}
+.rec-tx b{display:flex;align-items:center;font-size:14.5px}
+.rec-tx b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-tx b i{flex:none;font-style:normal;font-size:11px;color:var(--red);font-weight:700;border:1px solid rgba(215,38,61,.4);border-radius:6px;padding:0 5px;margin-left:6px;line-height:1.5}
+.rec-tx>span{display:block;font-size:12px;color:var(--ink2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-del{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;background:none;color:var(--ink2);font-size:18px;line-height:1;opacity:.6}
+.mcard .rec-tip{font-size:12px;color:var(--ink2);margin:10px 0 0;line-height:1.6}
+.save-tip{margin:8px 0 0;font-size:12px;color:var(--ink2);text-align:center}
+.ns-steps{text-align:left;font-size:13.5px;line-height:1.6;margin:0 0 16px;padding:0;list-style:none;counter-reset:ns}
+.ns-steps li{position:relative;padding-left:28px;counter-increment:ns}
+.ns-steps li+li{margin-top:8px}
+.ns-steps li::before{content:counter(ns);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--pink-s);color:var(--red);font-size:12px;display:flex;align-items:center;justify-content:center}
+/* 首页多了「更多性别」「我的认证记录」两行：手机矮屏（≤760）收一点间距，393×660 连认证人数那行也一屏放下 */
+@media (max-height:760px){
+  .home{padding-top:30px;padding-bottom:calc(18px + var(--safe-b))}
+  .home-seal{width:138px;height:138px}
+  .home-title{margin-top:12px}
+  .home-tag{margin:12px 0 20px}
+  .home-count{margin:-10px 0 14px}
+  .home-gender{margin-bottom:10px}
+  .home-more{margin:-4px 0 8px;min-height:32px}
+  .home-btns{gap:10px}
+  .rec-btn{height:44px}
+  .home-fb{padding-top:8px}
+}
+@media (max-height:640px){.home-seal{width:120px;height:120px}.home-tag{margin:10px 0 16px}}
+/* 外语站名长（英语要折三行）：矮屏再小一号，印章也收一点 */
+@media (max-height:760px){html:not(.lang-zh) .home-title{font-size:36px;letter-spacing:2px}html:not(.lang-zh) .home-seal{width:118px;height:118px}}
+/* 更矮的手机（≤620，比如 360×600、320×568）：外语再收一档 */
+@media (max-height:620px){.home-seal{width:100px;height:100px}html:not(.lang-zh) .home-title{font-size:29px;letter-spacing:1px}html:not(.lang-zh) .home-tag{margin:8px 0 14px}html:not(.lang-zh) .home-seal{width:92px;height:92px}}
+
+
+.chip.on {
+  background: #FFF0F3 !important;
+  border-color: #D7263D !important;
+  color: #D7263D !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 0 2px rgba(215,38,61,0.15);
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="g-f" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8.6" r="5.8"/><path d="M12 14.4v7.6M8.4 18.4h7.2"/></g></symbol>
+  <symbol id="g-m" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9.8" cy="14.2" r="5.8"/><path d="M14 10L20.2 3.8M14.6 3.8h5.6v5.6"/></g></symbol>
+</svg>
+
+<div id="app">
+  <div class="modal on" id="mdAge">
+    <div class="modal-box" style="background:#fff;border-radius:16px;padding:24px;max-width:360px;margin:auto;text-align:center">
+      <h3 style="margin:0 0 12px">🔞 成年确认</h3>
+      <p style="color:#7A6A6E;font-size:14px">本站包含成人内容，仅面向已满 18 岁的成年人。</p>
+      <label style="display:flex;align-items:center;gap:8px;justify-content:center;margin:16px 0">
+        <input type="checkbox" id="ageChk"> 我已满 18 岁
+      </label>
+      <button class="btn primary big" id="ageYes" style="width:100%">进入</button>
+    </div>
+  </div>
+
+  <section class="page on" id="pg-home">
+    <div class="home" style="padding:40px 24px;text-align:center">
+      <h1 class="home-title" style="font-size:32px;color:#D7263D;margin:0 0 8px">骚货认证局</h1>
+      <p style="color:#7A6A6E">全网统一骚货资格认证 · 盖章即生效</p>
+      <div class="home-gender" id="homeGender" style="display:flex;gap:12px;justify-content:center;margin:24px 0">
+        <button class="hg" data-g="f" style="flex:1;max-width:140px;padding:16px;border:2px solid #eee;border-radius:16px;background:#fff">♀ 雌性</button>
+        <button class="hg" data-g="m" style="flex:1;max-width:140px;padding:16px;border:2px solid #eee;border-radius:16px;background:#fff">♂ 雄性</button>
+      </div>
+      <button class="btn primary big" id="btnStart" style="width:100%;max-width:320px">开始认证</button>
+    </div>
+  </section>
+
+  <section class="page" id="pg-pick">
+    <header class="topbar">
+      <button onclick="go('home')">←</button>
+      <div class="tb-title"><b id="pickTitle">母狗认证</b><small>点选所有符合你的</small></div>
+    </header>
+    <div class="meter" style="margin:8px 12px;background:#fff;padding:10px;border-radius:12px">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span id="mCount">已选 0 条</span><b id="mRank">纯情小白兔</b><span id="mPct">骚度 0%</span></div>
+      <div style="height:8px;background:#F0E6DE;border-radius:4px;margin-top:6px"><i id="mBar" style="display:block;height:100%;background:#D7263D;width:0%"></i></div>
+    </div>
+    <main id="sections" style="padding:12px"></main>
+    <footer style="position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;display:flex;gap:8px;padding:10px;background:rgba(251,243,234,.96)">
+      <button class="btn ghost" id="btnRandom">🎲 帮我选</button>
+      <button class="btn ghost" id="btnClear">清空</button>
+      <button class="btn primary" id="btnToResult" style="flex:1">去认证</button>
+    </footer>
+  </section>
+
+  <section class="page" id="pg-result">
+    <header class="topbar"><button onclick="go('pick')">←</button><div class="tb-title"><b>认证结果</b></div></header>
+    <div style="padding:16px;text-align:center">
+      <h2 id="rTitle" style="font-size:24px;color:#D7263D"></h2>
+      <div style="display:flex;justify-content:space-around;background:#fff;border-radius:12px;padding:12px;margin:12px 0">
+        <div>骚度<b id="rPct" style="display:block;font-size:20px;color:#D7263D">0%</b></div>
+        <div>等级<b id="rGrade" style="display:block;font-size:20px">C</b></div>
+        <div>词条<b id="rCount" style="display:block;font-size:20px">0</b></div>
+      </div>
+      <p id="rRank" style="font-size:18px;font-weight:700"></p>
+      <canvas id="certCanvas" width="800" height="1100" style="max-width:100%;margin:16px 0;border-radius:8px"></canvas>
+      <button class="btn primary big" id="btnSave" style="width:100%">保存图片</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ==================== 骚货认证局 · 内置词库 ====================
+ * 每行一条：<性别><分值> <词条>
+ *   性别：u=通用（男女都显示）  f=雌性♀  m=雄性♂
+ *   分值：1=轻度  2=中度  3=重度（算骚度用，重度词更"值钱"）
+ * 改词库后记得把 app.js 里的 STORE_KEY 版本号 +1，否则旧缓存里的勾选会对不上。
+ */
+const SECTIONS_RAW = [
+{id:"fa", name:"日常发情", icon:"🔥", badge:"全天候发情特级证", items:`
+u2 随时随地发情
+u2 欲求不满
+u2 一天发情八百次
+u2 发情期全年无休
+u2 闲下来就想做爱
+u1 上班摸鱼想做爱
+u2 半夜睡不着就想要
+u1 早上醒来就想要
+u2 一天不做就难受
+u3 想要的时候谁都行
+u2 只要能操你就行
+u2 每天都在等人来操
+u2 下面一直有感觉
+u2 一听到骚话就有感觉
+u1 一想到做爱就心跳加速
+u1 坐着都在想那件事
+u2 情绪一上来就想要
+u1 压力一大就想做爱
+u1 下雨天特别想要
+u2 无聊的时候就想发骚
+u1 每天睡前都在想
+u2 低音炮一开口就腿软
+f3 看见肉棒就发骚
+f3 闻到精液味就兴奋
+f2 听到喘息就湿了
+f2 闻到男人味就腿软
+f1 刷到腹肌走不动
+f2 来月经也想要
+f2 经期前后骚到爆
+f2 看到手就想被摸
+f3 一想到被操就流水
+f2 一看到喉结就湿
+f2 刷到男声就腿软
+f2 看到大手就想被扇
+f3 每天都在想被插
+f2 走路都在夹腿
+f2 一被叫宝贝就湿
+f2 看到西装男就湿
+f3 小穴一直在痒
+f2 想被摸想得发疯
+f2 一听dirty talk就湿
+f2 看到男生的锁骨就想舔
+f2 看到青筋手臂就腿软
+f2 看到男生挽袖子就湿
+f2 看到男生穿白衬衫就心动
+f2 看到灰色运动裤就盯着看
+f2 看到男生的胸肌就想摸
+f2 看到男生的屁股就想捏
+m2 听到喘息就硬了
+m2 看见奶子就硬
+m1 刷到大长腿走不动
+m1 晨勃硬到发痛
+m2 走路都在想屁股
+m3 随时随地都能硬
+m2 看到丝袜就硬
+m2 看到屁股就走不动
+m1 洗澡时也会硬
+m2 半夜硬得睡不着
+m2 一闻到女人香就硬
+m2 听到娇喘就想撸
+m3 鸡巴一天到晚硬着
+m1 看到锁骨就硬
+m2 听到女生撒娇就硬
+m2 内裤总被顶起来
+m3 硬到想随便找个洞
+m2 满脑子都是做爱
+m2 看到女生的脚就硬
+m2 看到女生的细腰就硬
+m2 看到女生咬嘴唇就受不了
+m2 看到女生弯腰就盯着看
+m2 看到女生扎马尾就想拽
+m2 看到女生涂口红就想被舔
+m2 看到女生穿高跟鞋就硬
+`},
+{id:"zw", name:"自慰成瘾", icon:"💦", badge:"自慰成瘾终身成就奖", items:`
+u2 天天自慰
+u2 自慰成瘾
+u2 一天自慰好几次
+u2 不自慰睡不着
+u2 开发过自己
+u2 玩具比衣服多
+u1 抽屉里全是玩具
+u2 边看黄文边自慰
+u1 听音声自慰
+u3 上班偷偷自慰过
+u2 在厕所偷偷自慰
+u2 把自己玩哭过
+u2 寸止自己玩
+u2 自慰时会喊主人
+u1 被窝里偷偷玩
+u2 对着别人照片自慰
+u2 跟着自慰指令玩
+u1 熬夜就为了自慰
+u2 用冰块玩过自己
+u2 边看镜子边自慰
+u1 自慰完更空虚
+u2 自慰停不下来
+f2 听着男声就能高潮
+f2 夹腿就能高潮
+f2 蹭被子蹭到高潮
+f3 跳蛋随身带
+f3 自己玩到潮吹
+f3 手指已经不够了
+f3 小穴离不开玩具
+f2 花洒是好朋友
+f3 跳蛋塞着睡觉
+f2 用过好几根按摩棒
+f3 两个洞一起玩
+f3 自己扇自己奶子
+f2 自己玩到腿软
+f2 听着脏话自慰
+f2 用手指操自己
+f2 夹着腿蹭桌角
+f2 自慰要叫出声才爽
+f1 抱着枕头蹭
+m2 整天打飞机
+m2 撸到手软
+m2 飞机杯不离手
+m2 撸完还想撸
+m2 对着屏幕狂撸
+m3 自己玩后面
+m3 前列腺高潮上瘾
+m2 射完马上又硬
+m2 边撸边叫
+m2 听着女声就能射
+m1 纸巾消耗量惊人
+m2 撸管是每日必修课
+m2 射到一滴都不剩
+m2 用坏过好几个飞机杯
+m3 边插后面边撸
+m3 吃过自己的精液
+m2 用枕头蹭到射
+m2 听女主人音声撸
+m3 戴着贞操锁还想撸
+m3 用过女生内衣撸
+m2 撸到龟头发红
+m2 边撸边玩乳头
+m2 寸止自己到发疯
+m3 自己给自己上锁
+m2 一天不撸就难受
+m2 早上不撸出不了门
+`},
+{id:"kh", name:"看黄听黄", icon:"📱", badge:"黄色内容资深用户", items:`
+u1 收藏夹全是黄的
+u1 爱看黄文
+u2 刷到色图就有反应
+u1 看激情戏会有反应
+u1 看小黄图停不下来
+u1 不听色情音频睡不着
+u1 收藏了一堆色情音频
+u2 听色情音频会跟着动
+u2 爱看NTR
+u1 爱看黄漫
+u2 看过的黄片比电视剧多
+u1 会把黄文看到天亮
+u1 关注了一堆擦边号
+u1 追着一个音频主播听
+u1 爱给主播打赏
+u2 自己写过黄文
+u2 录过色情音频
+u2 发过黄推
+u3 本身就是黄推博主
+u2 有个专门发骚的小号
+u2 有自己的黄推粉丝
+u2 给音频主播投过稿
+u2 接过黄文约稿
+u3 开过色情直播
+u2 列过自己的XP清单
+f2 爱看母狗文
+f2 看黄片会湿透
+f1 有喜欢的男优
+f2 听色情音频就会湿
+f2 做过女声音频主播
+m2 爱看调教文
+m2 看黄片能看一整天
+m1 有喜欢的女优
+m2 听色情音频就会硬
+m2 做过男声音频主播
+`},
+{id:"st", name:"身体淫荡", icon:"🍑", badge:"极品敏感体质认证", items:`
+u2 身体淫荡
+u1 敏感体质
+u2 碰一下就软
+u1 耳朵是敏感点
+u2 一被碰乳头就浑身发软
+u2 乳头是敏感点
+u1 脖子是敏感点
+u1 锁骨被亲就受不了
+u1 后背一被摸就发抖
+u1 腰窝是敏感点
+u1 脚心特别敏感
+u2 手指被舔就有感觉
+u2 全身都是敏感点
+u1 一亲脖子就腿软
+u1 被吹耳朵就投降
+u2 很容易高潮
+u3 能连续高潮
+u3 高潮停不下来
+u2 叫床声很大
+u1 被摸腰就发软
+u2 被摸大腿就有感觉
+u2 高潮会发抖
+u3 高潮会翻白眼
+u2 腿软站不住
+u2 一被亲就大脑空白
+u3 被操到说胡话
+u1 高潮后还一直抖
+u2 浪叫控制不住
+f3 水多到湿床单
+f2 一碰就湿
+f3 骚水止不住
+f2 内裤总是湿的
+f2 奶头一捏就硬
+f2 奶子很敏感
+f3 一操就潮吹
+f3 小穴会自己吸
+f2 夹得很紧
+f2 一高潮就夹紧
+f3 被吸奶头就高潮
+f3 被顶到最里面就疯
+f2 被后入就腿软
+f3 高潮会失禁
+f2 被揉屁股就湿
+f2 腿一被分开就湿
+f2 一被舔就夹腿
+f2 阴蒂一碰就抖
+f3 一插就喷水
+f3 被插到哭着高潮
+f2 下面会一缩一缩
+m2 一碰就硬
+m2 鸡巴很敏感
+m2 硬了半天不软
+m2 精液又多又浓
+m2 乳头一摸就硬
+m3 后面很敏感
+m2 龟头一碰就抖
+m3 被玩到射不出来
+m3 前列腺一碰就投降
+m2 被摸屁股就硬
+m2 被舔耳朵就硬
+m2 鸡巴一直流水
+m3 被操得前面一直流水
+m2 憋久了射一大泡
+m2 腿根很敏感
+m2 一被握住就想射
+m3 被操到射出来
+m2 蛋蛋很敏感
+m2 被玩乳头会叫出来
+m2 射完还在流
+m1 只能坚持三分钟
+m2 金枪不倒
+m2 能做一整晚不射
+m2 持久得像吃了药
+m1 硬得快软得也快
+m2 越做越猛
+`},
+{id:"yy", name:"脑内意淫", icon:"💭", badge:"脑内小剧场永久VIP", items:`
+u1 喜欢意淫
+u2 天天脑补被操
+u3 幻想被强奸
+u3 幻想被陌生人上
+u2 幻想在公共场所做
+u3 喜欢被轮奸
+u2 幻想当别人的宠物
+u3 想被关起来天天操
+u3 想被操到失禁
+u3 想被操到哭着求饶
+u3 想被干到说不出话
+u2 想在镜子前被操
+u3 想被边打边操
+u1 想跟喜欢的人做一整天
+u2 对上司有过幻想
+u2 意淫过身边朋友
+u2 意淫过健身教练
+u2 意淫过班长
+u2 意淫过老师
+u2 网友奔现就想开房
+u1 经常做春梦
+u2 梦里都在被操
+u2 想被操到神志不清
+u2 想同时睡好几个
+u3 想被绑在床上一整夜
+u3 想被蒙眼不知道是谁
+u2 想在车里被弄
+u2 想被抱到洗手台上
+u2 想边打电话边被弄
+u2 想在电影院偷偷来
+u2 想被录下叫床声
+u2 想要被催眠
+u2 想要被触手玩
+u1 喜欢人外
+u1 ABO爱好者
+u2 想要时间停止play
+u1 满脑子黄色废料
+u1 看什么都能想歪
+u2 幻想调教陌生人
+u2 幻想养一屋子小狗
+u2 幻想把暗恋的人睡了
+u2 幻想和偶像上床
+u2 脑补过怎么调教别人
+f3 想被内射
+f3 想被射满全身
+f3 想被大鸡巴填满
+f3 想被操到怀孕
+f3 想被两个男人夹着
+f2 想被抱起来操
+f2 想被按在墙上操
+f3 想被操烂
+f3 想被当成精液容器
+f2 想被野男人捡回家
+f3 想被内射到流出来
+f2 想穿着婚纱被操
+f3 想被叫母狗操一整夜
+f2 想被扛在肩上操
+f2 想被抱着边走边操
+f2 幻想骑在他身上榨干他
+f2 幻想把男人玩到哭
+f2 幻想后宫全是男人
+f2 幻想当魅魔吸干男人
+m2 想射在她脸上
+m2 想被女生玩到求饶
+m2 想被姐姐榨干
+m2 想被按着射一整晚
+m2 想射满对方全身
+m3 想被姐姐们轮流玩
+m2 想被女生用手玩到射
+m3 幻想同时操好几个
+m3 幻想把女神操哭
+m3 幻想调教人妻
+m3 幻想把女上司操哭
+m3 幻想内射女神
+m2 幻想有个专属肉便器
+m2 幻想女生主动求操
+m2 幻想开后宫
+`},
+{id:"bw", name:"渴望被玩", icon:"⛓️", badge:"天生欠调教资格证", items:`
+u2 渴望被玩弄
+u2 渴望被支配
+u2 想被调教
+u2 想有个主人
+u2 喜欢被命令
+u2 听话的时候最爽
+u2 喜欢被骂
+u3 被羞辱了还开心
+u1 喜欢被蒙住眼睛
+u2 喜欢戴项圈
+u2 想被牵着走
+u2 喜欢被叫骚货
+u2 喜欢被叫小狗
+u3 物化自己
+u2 求着被惩罚
+u2 高潮要先问主人
+u2 被禁止高潮会疯
+u2 喜欢被踩
+u3 想舔主人的脚
+u2 喜欢被粗暴对待
+u3 喜欢被强制高潮
+u2 越被欺负越兴奋
+u2 床上会叫爸爸
+u2 床上会喊主人
+u2 喜欢被禁止说话
+u2 喜欢被命令脱衣服
+u2 喜欢被检查身体
+u1 喜欢跟主人立规矩
+u2 喜欢被叫废物
+u1 喜欢被故意冷落
+u3 想被当成玩具
+u2 喜欢被罚跪
+u3 被骂几句就高潮
+f3 被骂越狠越湿
+f2 想被掐着腰后入
+f3 喜欢被摁着头口
+f3 想被当众叫母狗
+f3 想戴着尾巴肛塞
+f2 被夸乖就会湿
+f3 想被摁在地上操
+f2 想被叫小母狗
+f2 想跪着叫主人
+m3 被骂越狠越硬
+m2 不经允许不敢射
+m2 喜欢被管着射精
+m3 想被戴贞操锁
+m2 想被叫贱狗
+m2 想被牵着狗绳爬
+m2 喜欢被命令撸管
+m3 想舔干净主人的鞋
+m3 喜欢被嘲笑鸡巴小
+m2 被夸乖就会硬
+m3 想当女主人的家具
+m3 想被锁住不准射
+m2 想给主人当脚垫
+`},
+{id:"sm", name:"SM调教", icon:"🕯️", badge:"SM全科毕业", items:`
+u2 喜欢冰火两重天
+u1 喜欢被羽毛挠
+u3 喜欢被灌肠
+u3 喜欢被扩张
+u2 喜欢被炮机操
+u2 喜欢被遥控玩具控制
+u2 想被身体写字
+u2 想被写上主人的名字
+u2 喜欢完成主人的任务
+u2 想签主奴契约
+u1 喜欢假装反抗
+u2 喜欢追逐狩猎play
+u1 是个Brat坏孩子
+u2 喜欢被罚禁欲
+u2 想戴头套被玩
+u2 想被内裤套头
+u3 想被吐口水
+u3 想被拳交
+u3 想被塞生姜
+u3 想被戴鼻钩
+u3 想被故意毁掉高潮
+u3 高潮后还想被继续玩
+u2 幻想被绑架
+u2 喜欢审讯play
+u2 被调教到脑子空白
+u2 安全词从来没用过
+u1 最爱调教后的抱抱
+m2 喜欢被榨精
+m3 喜欢被插尿道
+`},
+{id:"tk", name:"束缚疼痛", icon:"🔒", badge:"抖M认证", items:`
+u2 喜欢被打屁股
+u3 喜欢被掐脖子
+u3 喜欢被扇巴掌
+u2 喜欢被拽头发
+u2 喜欢被绑起来
+u2 喜欢被数着打
+u3 想被打到留印子
+u2 喜欢被戴乳夹
+u3 喜欢电击play
+u3 想被狠狠用鞭子抽
+u2 喜欢被戒尺打手心
+u3 喜欢被吊起来
+u2 想穿拘束衣
+u2 喜欢被戴手铐
+u2 喜欢被放置不管
+u2 喜欢被蒙眼塞耳
+u2 喜欢报数挨打
+u3 想被踩着头操
+u3 喜欢被扇敏感处
+u3 能接受针刺play
+u3 越疼越爽
+u1 喜欢被抓挠
+u2 想被戴口球
+u3 想被关在笼子里
+u2 喜欢滴蜡
+u2 迷恋绳子勒进肉里
+u3 想被内裤塞嘴
+u2 喜欢被绑住手
+u2 想被绑成龟甲缚
+u2 想被驷马攒蹄绑起来
+u2 想被保鲜膜裹起来
+u3 喜欢刀尖划过皮肤
+u3 喜欢被捂住口鼻
+u3 被打哭才算爽
+u2 想被铐在床头
+u2 想被绑在椅子上
+u3 想被分腿器绑开腿
+u2 想被锁链锁着
+u2 喜欢被束缚到动弹不得
+u3 喜欢窒息play
+u3 喜欢水责play
+u3 想被关小黑屋
+u3 想被打出血来
+u3 想被抽到满身鞭痕
+u2 想被皮带抽
+u3 想被烙上主人的印记
+u3 想被主人穿环
+u3 想被纹上主人的名字
+u3 想在身上纹淫纹
+u2 想被画上淫纹
+u2 想纹魅魔纹身
+f3 想被扇奶子
+f2 想被按在腿上打屁股
+f3 喜欢被虐乳
+f2 喜欢阴蒂被夹住
+f3 想被深喉到窒息
+f3 想在身上纹母狗两个字
+m3 喜欢被踩鸡巴
+m3 想被扇着耳光射
+m3 喜欢被龟责
+m3 喜欢被虐鸡巴
+m3 想在身上纹贱狗两个字
+`},
+{id:"nu", name:"奴性大爆发", icon:"🔗", badge:"奴隶博物馆", items:`
+u3 想当主人的ATM奴
+u3 被主人花钱就兴奋
+u3 想把工资全交给主人
+u2 给主人上供过
+u2 喜欢给主人发红包
+u2 给主人买过礼物当贡品
+u3 幻想被主人拿把柄要挟
+u2 人形提款机
+u3 想当主人的厕奴
+u2 想当主人的脚奴
+u2 想当主人的舔奴
+u2 想当主人的精神奴
+u3 想当主人的性奴
+u2 想当主人的家奴
+u3 想当主人的痛奴
+u2 想当主人的网络奴仆
+u2 想当主人的声奴
+u3 想当人体烟灰缸
+u2 想当主人的小马
+u2 想被当小猫养
+u3 想过24小时主奴生活
+u3 想把全部生活交给主人
+u2 想被主人正式戴上项圈
+u2 认过主人
+u2 喜欢伺候主人
+u2 想被当成小宝宝照顾
+m2 想当妈咪的小宝宝
+`},
+{id:"ss", name:"S属性", icon:"👑", badge:"持证上岗主人", items:`
+u1 天生就是S
+u1 可S可M
+u2 其实也想调教别人
+u2 喜欢看别人求饶
+u2 当主人的感觉最爽
+u2 收过小狗
+u2 同时养着好几条小狗
+u2 爱给小狗立规矩
+u2 小狗不听话就罚
+u2 让小狗跪着说话
+u2 让小狗叫主人
+u2 不求我就不给
+u2 让小狗求着要
+u2 给小狗戴上项圈
+u2 牵着小狗满屋爬
+u2 爱打小狗屁股
+u3 拿鞭子狠狠抽小狗
+u3 抽到小狗哭着认错
+u2 罚小狗自己报数
+u2 用戒尺打小狗手心
+u3 扇小狗耳光
+u2 拽着头发往下按
+u2 掐着小狗的下巴
+u2 亲手给小狗捆绳子
+u2 把小狗绑起来玩
+u2 给小狗戴口球
+u2 给小狗夹乳夹
+u2 给小狗滴蜡
+u3 给小狗上电击
+u3 把小狗关进笼子
+u2 蒙上小狗的眼睛
+u2 不许小狗随便高潮
+u3 寸止到小狗求饶
+u3 故意毁掉小狗高潮
+u3 把小狗玩到崩溃
+u2 喜欢看小狗哭
+u2 命令小狗自慰给我看
+u2 远程遥控小狗的玩具
+u2 给小狗布置任务
+u2 检查小狗的作业
+u3 让小狗舔干净
+u3 赏小狗喝圣水
+u3 往小狗嘴里吐口水
+u2 踩着小狗的脸
+u2 把小狗当脚垫
+u2 把小狗当人形家具
+u2 在小狗身上写字
+u2 罚小狗不许穿内裤
+u2 命令小狗出门露出
+u2 给小狗戴贞操锁
+u2 收过小狗的上供
+u1 调完会给小狗抱抱
+f2 是个高冷女王
+f2 被叫女王最爽
+f2 让小狗跪着舔脚
+f2 用高跟鞋踩小狗
+f3 坐在小狗脸上
+f3 踩着小狗的鸡巴
+f2 骑在小狗身上
+f3 让小狗舔到我满意
+f2 用丝袜绑住小狗
+m3 抓着头发操
+m3 边扇巴掌边操
+m3 掐着脖子操
+m3 按着头狠狠深喉
+m3 让小狗三洞齐开
+m3 把小狗操到求饶
+m3 把小狗操哭
+m3 边操边骂小骚狗
+m3 后入时狠狠扇屁股
+m3 按住小狗不许动
+m2 让小狗跪着口
+m2 让小狗自己掰开
+m3 颜射小狗
+m3 内射完不许流出来
+m3 操到小狗失禁
+m2 让小狗含着鸡巴睡
+m3 把小狗当肉便器用
+`},
+{id:"sa", name:"四爱", icon:"👠", badge:"四爱认证男宝", items:`
+f3 想用穿戴操男生
+f2 喜欢看男生撅屁股求操
+f2 喜欢让男生叫老公
+f3 想把男生调教成小母狗
+f2 四爱女攻一枚
+f3 爱把男生操到哭
+f2 爱听男生叫床
+f2 男生越害羞越想欺负
+f3 亲手开发男生后面
+f3 用手指插男生后面
+f3 把男生玩到前列腺高潮
+f3 骑着男生操
+f3 把男生压在身下操
+f2 让男生穿女装给我看
+f2 让男生穿我的内裤
+f2 让男生戴着锁求我
+f2 喜欢男生撒娇求操
+f2 爱看男生被操到腿软
+f2 喜欢软萌的男生
+f2 收过四爱男宝
+m3 想被女主人用假鸡巴操
+m3 被假鸡巴操过
+m3 喜欢被开发后面
+m3 屁眼里塞过跳蛋
+m3 后面已经被开发好了
+m3 想被女生用手指插后面
+m2 喜欢被按摩前列腺
+m3 喜欢被舔屁眼
+m2 喜欢在女生面前撅屁股
+m3 想被女生扇着屁股操
+m2 幻想被女主人调教
+m2 喜欢强势的女王型女生
+m2 想当女王的坐骑
+m2 喜欢被女生坐脸
+m2 喜欢被女生主导
+m2 喜欢被叫老婆
+m2 想当女生的老婆
+m3 想被当成小母狗
+m2 喜欢被当女孩子玩
+m3 想穿着女装被操
+m1 喜欢被女生压着亲
+m2 四爱男一枚
+m3 想被女主人骑着操
+m2 幻想被女王踩
+m2 想被女生踩着射
+m2 想被女主人用脚玩
+m2 喜欢被骑在身下
+m2 喜欢穿女生内裤
+m3 喜欢被高跟鞋踩
+m2 喜欢穿女装
+`},
+{id:"lz", name:"蕾丝百合", icon:"🌷", badge:"百合花园常驻", items:`
+f2 想被女生操
+f3 喜欢给女生舔逼
+f3 想被女生抠逼
+f2 喜欢磨豆腐
+f3 喜欢69互舔
+f3 想和女生一起用双头龙
+f3 想被女生舔到高潮
+f2 想戴上穿戴操女生
+f2 想被女S调教
+f2 想被女生打屁股
+f2 想被姐姐压着亲
+f2 看到大胸女生会湿
+f2 听女声音声也会湿
+f1 喜欢帅T
+f2 对闺蜜有过幻想
+f2 想和闺蜜互相摸
+f1 亲过女生
+f2 和女生做过
+`},
+{id:"nt", name:"男同", icon:"🌈", badge:"彩虹认证骚零", items:`
+m2 看到腹肌男就硬
+m3 想被男人操
+m3 想被野男人按着操
+m3 想被肌肉男压着操
+m3 被男人操过
+m3 欠操的骚零
+m2 骚1一个
+m3 看见别人的鸡巴就发骚
+m3 闻到男人的精液味就兴奋
+m3 每天都在等男人来操
+m3 想被男人内射
+m3 想被男人射满全身
+m3 爱吃男人的精液
+m3 喜欢给男人深喉
+m2 喜欢给男人口
+m3 想被几个男人一起玩
+m2 喜欢被男人摸屁股
+m2 喜欢被男人叫骚货
+m2 想被直男掰弯
+m2 意淫过好兄弟
+m1 是个0.5
+m2 约过男人
+m3 被男人内射过
+m3 吞过男人的精液
+m2 纯1一个
+m2 是个攻
+m3 爱操骚零
+m3 把0操到腿软
+m3 喜欢按着0后入
+m3 爱内射骚零
+m3 把骚零操到失禁
+m2 喜欢看0撅屁股
+m2 喜欢让0叫老公
+m2 喜欢被男人舔鸡巴
+m2 喜欢肌肉0
+m3 把直男掰弯过
+m3 一晚操过好几个0
+`},
+{id:"sf", name:"身份认知", icon:"🐾", badge:"官方认证纯种骚货", items:`
+u2 欠调教
+u2 一身贱骨头
+u3 天生就是被玩的
+u2 主人的专属玩具
+u3 谁都能玩的那种
+u2 浪货一个
+u1 专业舔狗
+u2 天生的M
+u2 主人的所有物
+u1 主人的小宠物
+u2 欠管教的骚货
+u1 色批本批
+u2 喜欢勾引别人
+u2 白给
+u2 海王本王
+u2 吃人不吐骨头
+u2 行走的春药
+f3 自以为是母狗
+f3 骚母狗本狗
+f2 发情的小母狗
+f2 主人的小母狗
+f3 天生的肉便器
+f3 觉得自己是肉便器
+f3 想当精厕
+f3 鸡巴套子
+f3 人形飞机杯
+f3 欠操的骚货
+f2 小骚货
+f3 是个荡妇
+f1 雌竞
+f3 雌畜一只
+f3 精液收集器
+f3 公共肉便器
+f2 发情期小母猫
+f2 情趣娃娃本娃
+f3 天生的骚逼
+f3 主人的精液便器
+f3 人形自慰器
+f3 鸡巴容器
+f3 精液奴隶
+f3 天生欠操
+f3 骚母猪一只
+f3 魅魔本魔
+f3 榨汁姬
+f2 吸精小魔女
+f2 男人收割机
+f2 天生的狐狸精
+f2 御姐本姐
+m2 发情的公狗
+m3 骚公狗本狗
+m3 贱狗一条
+m2 主人的狗
+m2 精虫上脑
+m2 行走的打桩机
+m2 种马体质
+m2 人形按摩棒
+m1 色狼本狼
+m3 公猪属性
+m2 用鸡巴思考
+m3 雄畜一只
+m2 行走的精液库
+m3 骚屁股公狗
+m2 女装骚货
+m3 狗奴一条
+m2 人形泰迪
+m2 贱骨头公狗
+m2 人形肉棒
+m2 男骚货一个
+m2 秒射小处男
+m2 爹系主人
+m2 床上暴君
+m2 女人收割机
+`},
+{id:"xp", name:"口味癖好", icon:"🎀", badge:"XP百科全书", items:`
+u2 xp广泛
+u2 什么play都想试
+u1 制服控
+u2 爱穿情趣内衣
+u1 丝袜控
+u1 足控
+u1 手控
+u1 声控
+u2 喜欢被咬
+u1 喜欢留吻痕
+u2 特别爱口
+u2 喜欢后入
+u2 喜欢骑乘
+u2 喜欢被舔
+u2 喜欢舔别人
+u3 喜欢肛交
+u3 喜欢无套
+u1 喜欢文爱
+u2 喜欢网调
+u1 喜欢角色扮演
+u1 喜欢体型差
+u1 喜欢年上
+u1 喜欢粗口
+u1 喜欢隔着衣服蹭
+u1 喜欢闻对方的味道
+u1 喜欢肌肉男
+u1 喜欢被叫宝宝
+u2 喜欢睡前来一发
+u2 喜欢晨炮
+u2 喜欢边接吻边做
+u2 喜欢浴室play
+u1 喜欢被挠痒到求饶
+u1 喜欢被摸头
+u1 喜欢做完抱着睡
+u2 喜欢穿着衣服做
+u2 喜欢开着灯做
+u2 喜欢慢慢磨
+u2 喜欢又快又狠
+u1 喜欢对方叫得大声
+u2 喜欢主仆play
+u2 喜欢医生play
+u2 喜欢老师play
+u3 喜欢闻原味内裤
+u2 收集过别人的原味
+u1 喜欢高跟鞋
+u1 喜欢网袜
+u1 喜欢皮衣皮裙
+u1 喜欢湿身
+u1 喜欢女仆装
+u1 喜欢兔女郎
+u1 喜欢护士装
+u1 喜欢被耳边低语
+f3 喜欢吞精
+f3 喜欢深喉
+f3 喜欢被射在奶子上
+f3 两个洞都想要
+f2 喜欢被后入拍屁股
+f2 喜欢黑丝被撕开
+f2 喜欢大鸡巴
+f2 喜欢被舔穴
+f2 喜欢扎双马尾被操
+f1 喜欢穿男友衬衫
+f3 喜欢被射在脸上
+f1 喜欢年上大叔
+f3 喜欢被操到喷
+m2 喜欢被玩乳头
+m2 喜欢操哭对方
+m2 喜欢被足交
+m2 喜欢被舔蛋
+m2 喜欢射在嘴里
+m1 喜欢闻袜子
+m2 喜欢姐姐型
+m2 喜欢被手交
+m2 喜欢操到对方喷
+m2 喜欢后入看屁股
+`},
+{id:"nl", name:"尿恋特化", icon:"💧", badge:"憋尿失禁特训证", items:`
+u1 喜欢憋尿的感觉
+u2 憋尿憋到腿发抖
+u2 憋到极限再憋回去
+u2 故意喝很多水憋着
+u2 喜欢被绑着憋尿
+u2 被盯着憋尿更兴奋
+u2 喜欢被按着小腹憋尿
+u2 喜欢被罚憋尿
+u2 憋尿自慰
+u3 憋着尿被操
+f2 憋尿时下面更敏感
+m2 憋着尿也能硬
+u2 尿湿过内裤
+u3 尿过裤子
+u3 故意尿湿内裤
+u2 穿着内裤尿出来最爽
+u2 尿湿了也不脱
+u3 想被逼着尿裤子
+u3 想在外面尿裤子
+u2 想穿着湿内裤出门
+u2 喜欢被检查内裤湿没湿
+u2 尿尿要主人批准
+u2 喜欢被盯着尿
+u3 想当着人尿出来
+u2 想光着身子在外面尿
+u2 想被规定几秒内尿完
+u2 喜欢看别人憋尿
+u3 想喝圣水
+u3 想被尿在身上
+u3 想被尿进身体里
+u2 罚小狗不许上厕所
+u3 看小狗憋到尿裤子
+u3 命令小狗当面尿出来
+u3 尿在小狗身上
+`},
+{id:"lu", name:"羞耻露出", icon:"📸", badge:"羞耻心已注销", items:`
+u3 暴露狂
+u2 想让别人说自己骚
+u2 想在野外做
+u2 想在办公室做
+u2 喜欢自拍色图
+u3 当众被调教也愿意
+u1 喜欢说骚话
+u2 越羞耻越兴奋
+u3 戴着玩具出门
+u2 想在试衣间做
+u3 想穿着情趣出门
+u2 公厕里也想要
+u3 想被挂上骚货牌子
+u2 喜欢在窗边做
+u3 想开着视频做
+u2 喜欢发骚语音
+u2 想被人偷看
+u2 想在电梯里做
+u2 想在温泉里做
+u2 想在海边做
+u2 想在KTV包厢做
+u3 想在高铁厕所做
+u2 想在天台做
+u2 想在健身房做
+u3 想在出租车后座做
+u2 喜欢发骚照给人看
+u3 想被围观
+u3 想被拍下最骚的样子
+u2 喜欢被人评价骚不骚
+u2 喜欢在镜头前发骚
+u2 喜欢被拍照记录
+u2 对着镜子发骚
+f3 不穿内裤出门
+f2 故意露沟
+f3 短裙下面什么都没穿
+f2 喜欢穿得很骚出门
+f2 喜欢穿超短裙
+f3 想在阳台被后入
+f3 想穿情趣内衣开门
+f3 塞着跳蛋逛街
+f2 喜欢不穿内衣出门
+f2 内衣故意露出来
+f3 想被看光
+m2 喜欢发鸡巴照
+m2 健身房里偷偷硬
+m3 想光着被牵出去
+m2 喜欢在更衣室晃
+m3 想当众被看着撸
+m3 想戴着锁出门
+m1 喜欢秀腹肌
+m2 故意穿紧身显大包
+m2 晨勃故意不遮
+`},
+{id:"lv", name:"绿帽偷情", icon:"💚", badge:"绿帽偷情大师", items:`
+u3 幻想对象被别人操
+u2 想看对象和别人做
+u3 想当着对象的面被别人操
+u3 幻想交换伴侣
+u2 喜欢偷情的刺激感
+u2 幻想和有对象的人偷情
+u2 想当别人的地下情人
+u2 幻想出轨被抓
+u2 喜欢看对象吃醋
+u2 幻想偷看别人做爱
+u2 喜欢听隔壁做爱
+u3 参加过多人局
+u3 睡过别人的对象
+u2 偷过情
+u2 有过固定炮友
+u2 被抓奸过
+u3 想被主人借给别人
+u2 牛头人属性
+u2 撬过别人墙角
+u2 喜欢抢别人的对象
+u3 专睡有对象的
+u3 把别人对象睡到离不开
+u2 当过别人的情人
+u2 只能在旁边看不能碰
+u2 想看对象和别人当面暧昧
+u2 喜欢看对象坐别人腿上
+u3 想看对象被别人摸遍
+u3 想守在门外听对象被操
+u2 对象出去约会自己在家等
+u2 想听对象讲和别人做的细节
+u2 想收到对象约会时的照片
+u2 喜欢对象带着吻痕回来
+u3 想闻对象身上别人的味道
+u3 轮到自己只能用嘴
+u3 想跪着舔交合处
+u3 想被对象和别人一起踩
+u2 想给对象舔脚
+u2 想被对象拿来和别人比
+u2 想帮对象和别人准备约会
+f3 幻想背着老公被操
+f2 幻想老公操别人
+f3 幻想被老公的朋友上
+f3 想被单男操
+f2 想当别人的情妇
+f2 爱勾引有妇之夫
+f3 给老公戴过绿帽
+f2 女绿属性
+f3 想看男友操别的女生
+f2 喜欢男友身上有别人的香水味
+f3 让老公跪着看我被操
+f3 约会回来让老公舔干净
+f2 只给老公舔不给操
+f3 踩着老公的脸和别人视频
+m3 幻想老婆被别人操
+m3 想看女友被单男操
+m3 想跪着看老婆被操
+m3 想舔干净老婆被射过的地方
+m2 想当别人的单男
+m3 想看老婆被别人内射
+m3 想看对象被别人上
+m3 绿帽属性
+m3 被戴绿帽还兴奋过
+m3 喜欢睡人妻
+m3 黄毛属性
+m3 把人妻操到离不开
+m3 内射过人妻
+m3 当着绿帽操他老婆
+m3 当过单男
+m3 戴着贞操锁看老婆约会
+m3 想舔老婆约会回来的脚
+m3 想看老婆带着别人的精液回家
+m2 喜欢被单男叫绿帽
+m2 想给单男递套
+m3 让绿帽跪在床边舔干净
+`},
+{id:"zj", name:"战绩经历", icon:"🏆", badge:"身经百战老司机", items:`
+u2 真的被操过
+u2 被人调教过
+u2 约过炮
+u2 网调过
+u1 文爱过
+u2 一夜好几次
+u2 做到天亮过
+u2 跟网友奔现过
+u2 在车里做过
+u3 在野外做过
+u3 被操到下不了床
+u2 被操哭过
+u3 被别人看着做过
+u2 叫床被邻居听见
+u2 自慰被抓包
+u2 发过裸照
+u3 被拍过视频
+u3 戴着玩具上过班
+u2 在厕所做过
+u2 做完马上又要
+u2 一次高潮好几回
+u1 被叫过骚货
+u2 在酒店做到退房
+u2 被做到嗓子哑
+u1 打过分手炮
+u2 和朋友上过床
+u3 在试衣间做过
+u3 在楼道里做过
+u2 做爱被抓包过
+u1 第一次就很会
+u3 和不认识的人做过
+u2 网调被录过
+u2 主动约过人
+u2 调教过别人
+u2 网调过别人
+u2 收过不止一条狗
+u3 被人叫过主人
+u2 睡过好几个网友
+u3 同时约过两个人
+u2 把对象榨干过
+u2 把人做到腿软过
+u2 让对方高潮了好几次
+f3 被内射过
+f3 吞过精
+f2 潮吹过
+f3 被操到失禁过
+f3 两个洞同时被插过
+f3 被操到晕过去
+f2 被扇过奶子
+f3 戴着肛塞出过门
+f2 被射过脸
+f3 穿情趣内衣开过门
+f3 被两个人一起操过
+f2 一晚上被操了好几次
+f3 把男生榨到射不出来
+f2 骑在上面做到他求饶
+f2 主动扑倒过男生
+f2 一晚上睡过两个男生
+f3 让男生为我射了好几次
+m2 一晚上射了五次
+m2 被女生玩到射
+m2 被榨干过
+m1 撸到破皮过
+m2 戴过贞操锁
+m3 发过撸管视频
+m2 在公司厕所撸过
+m1 地铁上硬过
+m3 被好几个人用过
+m2 被女生看着撸过
+m1 撸到睡着过
+m3 被榨到射不出来过
+m1 第一次就秒射了
+m1 被嫌弃过太快
+m2 被夸过持久
+m3 把女生操哭过
+m3 把人操到潮吹过
+m3 把人操到下不了床
+m3 把人操到失禁过
+m2 让女生主动求操过
+m2 被夸过很会舔
+`},
+{id:"fc", name:"反差人设", icon:"🎭", badge:"反差感天花板", items:`
+u2 表面正经其实很骚
+u2 白天上班晚上发骚
+u2 平时害羞床上很疯
+u2 朋友都不知道我这么骚
+u2 斯文的眼镜骚货
+u1 朋友圈岁月静好
+u2 开会时脑子里在做爱
+u2 对外是S对内是M
+u1 正经工作骚气副业
+u1 一本正经说骚话
+u2 穿得越严实里面越骚
+u2 喝了酒就变骚货
+u1 网上骚现实怂
+u1 外表冷淡其实超黏人
+u1 头像很乖
+u1 父母眼里的好孩子
+u2 表面佛系其实很饥渴
+u2 床上是另一个人
+u2 嘴上不要身体很诚实
+f3 人前高冷人后母狗
+f2 素颜很纯骚起来要命
+f3 外表御姐内心母狗
+f3 白天淑女晚上母狗
+f2 看起来很学霸其实很骚
+f3 乖乖女其实欠操
+f2 职场女强人床上求饶
+f2 清纯脸蛋骚货身体
+f2 别人眼里的乖乖女
+m3 人前高冷人后贱狗
+m2 别人眼里的老实人
+m3 外表猛男内心骚狗
+m2 健身房里的骚公狗
+m2 斯文败类本类
+m3 外表直男内心骚零
+m3 白天西装晚上贱狗
+m2 看起来很man其实很骚
+m2 平时很拽床上求饶
+m2 白天挨骂晚上挨操
+`}
+];
+
+/* 解析成 [{id,name,icon,badge,items:[{t,s,g}]}] */
+const SECTIONS = SECTIONS_RAW.map(sec => ({
+  id: sec.id, name: sec.name, icon: sec.icon, badge: sec.badge,
+  items: sec.items.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+    const m = l.match(/^([ufm])([123])\s+(.+)$/);
+    return m ? {t: m[3].trim(), s: +m[2], g: m[1]} : null;
+  }).filter(Boolean)
+}));
+
+/* 宾果经典表：雌性版就是推特上那张原图的 25 格（宾果独立入口已砍，暂未使用，留给以后的"出题模式"） */
+const BINGO_CLASSIC = {
+  f: ["雌竞","天天自慰","白给","暴露狂","xp广泛",
+      "爱看母狗文","身体淫荡","喜欢勾引别人","开发过自己","想让别人说自己骚",
+      "物化自己","欲求不满","鸡巴套子","幻想被强奸","想被女生操",
+      "只要能操你就行","觉得自己是肉便器","想当精厕","真的被操过","被人调教过",
+      "被羞辱了还开心","随时随地发情","看见肉棒就发骚","渴望被玩弄","自以为是母狗"],
+  m: ["精虫上脑","整天打飞机","白给","暴露狂","xp广泛",
+      "爱看调教文","身体淫荡","喜欢勾引别人","开发过自己","想让别人说自己骚",
+      "物化自己","欲求不满","人形按摩棒","喜欢被踩鸡巴","想被男人操",
+      "只要能操你就行","贱狗一条","前列腺高潮上瘾","真的被操过","被人调教过",
+      "被羞辱了还开心","随时随地都能硬","看见奶子就硬","渴望被玩弄","骚公狗本狗"]
+};
+
+/* 认证标题候选（设置里一键替换） */
+const TITLE_PRESETS = {
+  f: ["母狗认证","骚货认证","母猪认证","肉便器认证","飞机杯认证","鸡巴套子认证","精厕认证","精液收集器认证",
+      "精液便器认证","公共肉便器认证","人形自慰器认证","雌畜认证","荡妇认证","骚逼认证","发情母猫认证","小骚货认证","女王认证"],
+  m: ["公狗认证","贱狗认证","骚货认证","公猪认证","色狼认证","骚零认证","狗奴认证","种马认证","打桩机认证",
+      "人形按摩棒认证","人形肉棒认证","精液库认证","女装骚货认证","绿帽认证","舔狗认证","雄畜认证","主人认证"]
+};
+
+/* 骚度分段 → 等级 / 称号（每档男女各 3 个，按名字固定抽一个）/ 评语 */
+const RANKS = [
+  {min:0,   grade:"F",   rare:"N",
+   f:["纯情小白兔","没开窍的小处女","装纯小绵羊"], m:["纯情老实人","没开窍的小处男","装纯小奶狗"],
+   say:["骚度尚浅，局里暂时不信，建议多听音声多练习。","还在装纯？本局已经闻到味儿了。","选得这么少，是害羞还是在藏？"]},
+  {min:10,  grade:"E",   rare:"N",
+   f:["刚发芽的小骚货","见习小骚货","闷骚预备役"], m:["见习小色狼","刚发芽的小色批","闷骚预备役"],
+   say:["已出现发骚苗头，列入观察名单。","骚而不自知，潜力巨大。","嘴上说没有，手很诚实。"]},
+  {min:25,  grade:"D",   rare:"R",
+   f:["闷骚小野猫","持证小骚货","偷偷发情的小猫"], m:["闷骚小狼狗","持证小色批","偷偷发情的公狗"],
+   say:["表面平静，内心已经骚了一半。","骚得含蓄，懂的人都懂。","日常发骚，规规矩矩，合格。"]},
+  {min:40,  grade:"C",   rare:"SR",
+   f:["发情小母狗","欠调教的小母狗","小有名气的骚货"], m:["发情小公狗","欠调教的小贱狗","小有名气的色批"],
+   say:["骚得恰到好处，准予发证。","建议尽快找个主人好好管教。","已经骚到藏不住了。"]},
+  {min:60,  grade:"B",   rare:"SSR",
+   f:["资深小母狗","熟透的骚货","主人的乖母狗"], m:["资深小贱狗","熟透的骚公狗","主人的乖狗狗"],
+   say:["骚气外溢，请主人严加看管。","一身骚味藏不住，建议随身携带纸巾。","调教成果显著，可以出师了。"]},
+  {min:85,  grade:"A",   rare:"SSR",
+   f:["行走的肉便器","职业骚货","骚断腿的母狗"], m:["行走的打桩机","职业骚狗","人形泰迪"],
+   say:["骚度严重超标，已列入重点关照名单。","见人就发情，属于高危骚货。","建议出门戴口罩，骚味会传染。"]},
+  {min:110, grade:"S",   rare:"UR",
+   f:["骚货天花板","母狗界顶流","骚出天际的母狗"], m:["公狗天花板","贱狗界顶流","骚出天际的公狗"],
+   say:["骚出天际，本局破格授予最高荣誉。","整个认证局都被你骚到了。","这骚度，建议直接开班授课。"]},
+  {min:160, grade:"SS",  rare:"UR",
+   f:["国宝级母狗","传说级肉便器","骚货祖师奶"], m:["国宝级骚狗","传说级种马","骚狗祖师爷"],
+   say:["检测仪已爆表，局长连夜亲自盖章。","这种骚货百年一遇，建议立刻保护起来。","局里专门为你加印了一批证书。"]},
+  {min:250, grade:"SSS", rare:"EX",
+   f:["认证局镇局之宝","宇宙第一骚货","连局长都怕的母狗"], m:["认证局镇局之宝","宇宙第一骚狗","连局长都怕的公狗"],
+   say:["骚度溢出，仪器已烧毁，请自行保重。","本局宣布：你就是骚的标准答案。","建议把你的名字写进骚货词典。"]}
+];
+
+/* 认证类型：选得最多的板块定"本体"，第二多的板块定"前缀"，组合成如"欠调教的·自慰狂魔" */
+const SECTION_TYPES = {
+  fa: {f:"全天候发情母狗", m:"全天候发情公狗", adj:"随时发情的",   say:"一天到晚都在发情，荷尔蒙浓度严重超标。"},
+  zw: {f:"自慰狂魔",       m:"撸管狂魔",       adj:"自慰成瘾的",   say:"和自己的手、和玩具的感情最深。"},
+  st: {f:"敏感水娃",       m:"敏感骚体",       adj:"一碰就软的",   say:"身体比嘴诚实，碰哪里都会有反应。"},
+  yy: {f:"脑内淫娃",       m:"脑内色魔",       adj:"满脑子黄色的", say:"脑内小剧场每天准时开播，剧情尺度惊人。"},
+  bw: {f:"天生M奴",        m:"天生贱奴",       adj:"欠调教的",     say:"骨子里就想被支配、被使用、被管教。"},
+  sf: {f:"纯种母狗",       m:"纯种公狗",       adj:"自认骚货的",   say:"对自己的骚货身份认识得非常清楚，从不嘴硬。"},
+  xp: {f:"XP收藏家",       m:"XP收藏家",       adj:"口味很重的",   say:"XP 又多又杂，什么 play 都想试一遍。"},
+  lu: {f:"露出狂魔",       m:"露出狂魔",       adj:"爱露出的",     say:"越被看越兴奋，羞耻心基本为零。"},
+  zj: {f:"身经百战老司机", m:"身经百战老司机", adj:"实战派的",     say:"不只是想想，是真的身经百战。"},
+  sm: {f:"SM重度患者",     m:"SM重度患者",     adj:"重口SM的",     say:"各种道具、各种刑具都想上身试一遍。"},
+  lv: {f:"偷情小娇妻",     m:"绿帽奴",         adj:"爱偷情的",     say:"一想到偷情、绿帽、被别人碰就兴奋。"},
+  sa: {f:"四爱女攻",       m:"四爱男宝",       adj:"想被女生操的", say:"喜欢被女生主导、被女生操，四爱属性拉满。"},
+  lz: {f:"百合骚货",       m:"百合骚货",       adj:"爱女生的",     say:"对女生也有感觉，百合花园常驻嘉宾。"},
+  nt: {f:"男同骚货",       m:"彩虹骚货",       adj:"爱男人的",     say:"对男人的身体毫无抵抗力，彩虹圈常驻骚货。"},
+  kh: {f:"黄色内容收藏家", m:"黄色内容收藏家", adj:"爱看黄的",     say:"黄文、黄片、色情音频一个不落，色色内容的忠实用户。"},
+  nu: {f:"主人的专属女奴", m:"主人的专属男奴", adj:"认主的",       say:"什么奴都想当一遍，奴性大爆发，骨子里就是主人的私有物。"},
+  ss: {f:"调教系女王",     m:"调教系主人",     adj:"爱调教人的",   say:"天生的支配者，最爽的是看小狗被自己玩到崩溃求饶。"},
+  tk: {f:"抖M小母狗",       m:"抖M贱狗",         adj:"越疼越爽的",   say:"喜欢被绑、被勒、被打，疼痛和束缚最让你兴奋。"},
+  nl: {f:"尿裤子小母狗",   m:"尿裤子贱狗",     adj:"爱憋尿的",     say:"憋尿、漏尿、尿湿裤子，越羞耻越兴奋。"},
+  fc: {f:"反差婊",         m:"反差贱狗",       adj:"表里不一的",   say:"人前人后两副面孔，反差感拉满。"}
+};
+
+
+const $ = id => document.getElementById(id);
+
+const storage = {
+  get(k) { try { return localStorage.getItem(k); } catch(e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch(e) {} }
+};
+
+let S = {gender:null, sel:{}};
+try { Object.assign(S, JSON.parse(storage.get('saohuo_single')||'{}')); } catch(e){}
+
+
+function go(p) {
+  document.querySelectorAll('.page').forEach(el => el.classList.toggle('on', el.id === 'pg-'+p));
+  if (p === 'pick') renderPick();
+  if (p === 'result') renderResult();
+}
+
+function save() { storage.set('saohuo_single', JSON.stringify(S)); }
+function g() { return S.gender === 'm' ? 'm' : 'f'; }
+
+function pool() {
+  const gg = g();
+  return SECTIONS.map(sec => ({
+    ...sec,
+    items: sec.items.filter(i => i.g === 'u' || i.g === gg)
+  })).filter(sec => sec.items.length);
+}
+
+function picked() {
+  const out = [];
+  pool().forEach(sec => sec.items.forEach(it => { if (S.sel[it.t]) out.push(it); }));
+  return out;
+}
+
+function scoreOf(words) {
+  const raw = words.reduce((a,w) => a + (w.s||2), 0);
+  const pct = Math.min(100, Math.round(raw / Math.max(1, words.length * 1.5) * 40));
+  const ranks = RANKS || [{min:0,grade:'C',f:['纯情小白兔'],m:['纯情小公狗']}];
+  let bi = 0;
+  ranks.forEach((r,i) => { if (pct >= (r.min||0)) bi = i; });
+  const r = ranks[bi] || ranks[0];
+  const titles = (r[g()] || ['认证骚货']);
+  return { pct, grade: r.grade || 'C', rank: titles[0], raw };
+}
+
+function renderPick() {
+  $('pickTitle').textContent = g()==='m' ? '公狗认证' : '母狗认证';
+  const P = pool();
+  $('sections').innerHTML = P.map(sec => {
+    const selected = sec.items.filter(it => S.sel[it.t]).length;
+    return `
+    <section style="margin-bottom:24px">
+      <h2 style="font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between">
+        <span>${sec.icon||''} ${sec.name}</span>
+        <small style="color:#7A6A6E;font-weight:normal">${selected}/${sec.items.length}</small>
+      </h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        ${sec.items.map(it => `<button class="chip${S.sel[it.t]?' on':''}" data-t="${it.t}" style="padding:8px 14px;border-radius:20px;background:#fff;border:1.5px solid #e5e0dc;font-size:14px;cursor:pointer">${it.t}</button>`).join('')}
+      </div>
+    </section>`;
+  }).join('');
+  updateMeter();
+}
+
+document.getElementById('sections').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  const t = chip.dataset.t;
+  S.sel[t] = !S.sel[t];
+  if (!S.sel[t]) delete S.sel[t];
+  chip.classList.toggle('on', !!S.sel[t]);
+  save(); updateMeter();
+});
+
+function updateMeter() {
+  const words = picked(), sc = scoreOf(words);
+  $('mCount').textContent = '已选 ' + words.length + ' 条';
+  $('mRank').textContent = sc.rank;
+  $('mPct').textContent = '骚度 ' + sc.pct + '%';
+  $('mBar').style.width = sc.pct + '%';
+}
+
+$('btnRandom').onclick = () => {
+  S.sel = {};
+  const all = [];
+  pool().forEach(sec => sec.items.forEach(it => all.push(it.t)));
+  all.sort(()=>Math.random()-0.5).slice(0, 12).forEach(t => S.sel[t] = true);
+  save(); renderPick();
+};
+$('btnClear').onclick = () => { S.sel = {}; save(); renderPick(); };
+$('btnToResult').onclick = () => { if (!picked().length) return alert('先选几条'); go('result'); };
+
+document.querySelectorAll('#homeGender button').forEach(b => b.onclick = () => {
+  S.gender = b.dataset.g;
+  document.querySelectorAll('#homeGender button').forEach(x => x.style.borderColor = x===b ? '#D7263D' : '#eee');
+  save();
+});
+$('btnStart').onclick = () => {
+  if (!S.gender) return alert('请先选择性别');
+  go('pick');
+};
+
+function renderResult() {
+  const words = picked(), sc = scoreOf(words);
+  $('rTitle').textContent = (g()==='m'?'公狗认证':'母狗认证');
+  $('rPct').textContent = sc.pct + '%';
+  $('rGrade').textContent = sc.grade;
+  $('rCount').textContent = words.length;
+  $('rRank').textContent = sc.rank;
+  drawCert(sc, words);
+}
+
+function drawCert(sc, words) {
+  const c = $('certCanvas'), ctx = c.getContext('2d');
+  ctx.fillStyle = '#FBF3EA'; ctx.fillRect(0,0,800,1100);
+  ctx.strokeStyle = '#D7263D'; ctx.lineWidth = 14; ctx.strokeRect(30,30,740,1040);
+  ctx.fillStyle = '#D7263D'; ctx.beginPath(); ctx.arc(400,160,75,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 36px serif'; ctx.textAlign = 'center'; ctx.fillText('认证', 400, 172);
+  ctx.fillStyle = '#231F1F'; ctx.font = 'bold 42px serif'; ctx.fillText(g()==='m'?'公狗认证':'母狗认证', 400, 280);
+  ctx.font = 'bold 32px serif'; ctx.fillStyle = '#D7263D'; ctx.fillText(sc.rank, 400, 340);
+  ctx.fillStyle = '#231F1F'; ctx.font = '22px sans-serif';
+  ctx.fillText('骚度 ' + sc.pct + '%  ·  等级 ' + sc.grade + '  ·  ' + words.length + ' 条', 400, 390);
+  ctx.textAlign = 'left'; ctx.font = '18px sans-serif';
+  words.slice(0, 18).forEach((w,i) => ctx.fillText('• ' + w.t, 80, 450 + i*30));
+  if (words.length > 18) ctx.fillText('... 等 ' + words.length + ' 条', 80, 450 + 18*30);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#7A6A6E'; ctx.font = '16px sans-serif';
+  ctx.fillText('全国骚货资格认证管理局', 400, 1020);
+}
+
+$('btnSave').onclick = () => {
+  const a = document.createElement('a');
+  a.href = $('certCanvas').toDataURL('image/jpeg', 0.92);
+  a.download = '骚货认证.jpg';
+  a.click();
+};
+
+$('ageYes').onclick = () => {
+  if (!$('ageChk').checked) return alert('请先勾选');
+  $('mdAge').classList.remove('on');
+};
+
+if (S.gender) {
+  const b = document.querySelector('#homeGender [data-g="'+S.gender+'"]');
+  if (b) b.style.borderColor = '#D7263D';
+}
+</script>
+</body>
+</html>
